@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Адаб • Онлайн-курс для мальчиков 7–12 лет</title>
+<meta name="description" content="Живые онлайн-уроки адаба для мальчиков 7–12 лет. 13 модулей, практика Сунны, вечерние группы, записи уроков навсегда.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     ТОКЕНЫ
+     Тёплый пергамент + глубокий изумрудно-чернильный + античное золото.
+     Serif (Fraunces) для смысловых акцентов, Inter — рабочая лошадка.
+  ============================================================ */
+  :root{
+    --ink:        #142720;
+    --ink-2:      #0E1D17;
+    --cream:      #FAF6EC;
+    --cream-2:    #F1EAD9;
+    --paper:      #FFFFFF;
+    --gold:       #B27F3E;
+    --gold-light: #D9AD6B;
+    --gold-pale:  #EFDFC0;
+    --emerald:    #2F5D4B;
+    --brick:      #8C4436;
+    --sage:       #4B6357;
+    --text-dark:  #1C241E;
+    --text-muted: #5C6660;
+    --line:       rgba(20,39,32,0.10);
+
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+
+    --shadow-sm: 0 2px 10px rgba(20,39,32,0.06);
+    --shadow-md: 0 12px 32px rgba(20,39,32,0.10);
+    --shadow-lg: 0 24px 60px rgba(20,39,32,0.16);
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --serif: 'Fraunces', 'Georgia', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --old-price: "5 500 ₽";
+    --new-price: "4 950 ₽";
+    --telegram-link: "https://t.me/hanif_teacher-";
+    --telegram-handle: "@hanif_teacher-";
+  }
+
+  /* ============================================================
+     СБРОС
+  ============================================================ */
+  *, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  html{ scroll-behavior: smooth; font-size: 16px; }
+
+  body{
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg{ display: block; max-width: 100%; }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--gold-pale); color: var(--ink); }
+
+  .visually-hidden{
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+  }
+
+  .skip-link{
+    position: fixed; top: -60px; left: 16px; z-index: 2000;
+    background: var(--ink); color: var(--cream);
+    padding: 12px 20px; border-radius: 999px;
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    transition: top 0.25s var(--ease);
+  }
+  .skip-link:focus{ top: 16px; }
+
+  :focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ============================================================
+     УТИЛИТЫ
+  ============================================================ */
+  .container{
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .eyebrow{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content: "";
+    width: 22px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title{
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 700;
+    font-optical-sizing: auto;
+    color: var(--ink);
+    text-align: center;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle{
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 3rem;
+  }
+
+  .section-head{
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-head .eyebrow{ justify-content: center; }
+  .section-head .eyebrow::before{ display: none; }
+  .section-head .eyebrow::after{
+    content: "";
+    width: 22px; height: 1px;
+    background: var(--gold);
+  }
+
+  section{ position: relative; }
+
+  /* тонкий разделитель со звездой между секциями */
+  .divider{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 0 24px;
+  }
+  .divider::before, .divider::after{
+    content: "";
+    height: 1px;
+    flex: 1;
+    max-width: 220px;
+    background: linear-gradient(90deg, transparent, var(--line));
+  }
+  .divider::after{ background: linear-gradient(90deg, var(--line), transparent); }
+  .divider svg{ width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+
+  /* появление секций при скролле */
+  .reveal{
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .reveal.visible{ opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .reveal{ opacity: 1; transform: none; transition: none; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+  }
+
+  /* ============================================================
+     КНОПКИ
+  ============================================================ */
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 30px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft);
+    white-space: nowrap;
+  }
+  .btn svg{ width: 18px; height: 18px; transition: transform 0.35s var(--ease); }
+
+  .btn-primary{
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    color: var(--ink-2);
+    box-shadow: 0 10px 28px -8px rgba(178,127,62,0.55);
+  }
+  .btn-primary:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px -8px rgba(178,127,62,0.65);
+  }
+  .btn-primary:hover svg{ transform: translateX(3px); }
+  .btn-primary:active{ transform: translateY(-1px); }
+
+  .btn-outline{
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .btn-outline:hover{
+    background: var(--ink);
+    color: var(--cream);
+    transform: translateY(-3px);
+  }
+
+  .btn-ghost{
+    background: transparent;
+    color: var(--ink);
+    padding: 10px 6px;
+    font-weight: 700;
+  }
+  .btn-ghost svg{ width: 16px; height: 16px; }
+  .btn-ghost:hover svg{ transform: translateX(4px); }
+  .btn-ghost::after{
+    content: "";
+    display: block;
+  }
+
+  @keyframes glow-pulse{
+    0%, 100%{ box-shadow: 0 10px 28px -8px rgba(178,127,62,0.55), 0 0 0 0 rgba(178,127,62,0.35); }
+    50%{ box-shadow: 0 10px 28px -8px rgba(178,127,62,0.55), 0 0 0 12px rgba(178,127,62,0); }
+  }
+  .btn-pulse{ animation: glow-pulse 2.6s ease-in-out infinite; }
+
+  /* ============================================================
+     HEADER
+  ============================================================ */
+  .header{
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1000;
+    padding: 22px 0;
+    transition: all 0.4s var(--ease-soft);
+  }
+  .header.scrolled{
+    padding: 14px 0;
+    background: rgba(250,246,236,0.82);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 30px rgba(20,39,32,0.06);
+  }
+
+  .header-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .logo-mark{
+    width: 36px; height: 36px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .logo-text{
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .logo-text small{
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .nav{
+    display: flex;
+    align-items: center;
+    gap: 34px;
+  }
+  .nav a{
+    position: relative;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding-bottom: 4px;
+  }
+  .nav a::after{
+    content: "";
+    position: absolute;
+    left: 0; right: 100%; bottom: 0;
+    height: 1.5px;
+    background: var(--gold);
+    transition: right 0.35s var(--ease);
+  }
+  .nav a:hover::after{ right: 0; }
+
+  .header .btn{ padding: 12px 24px; font-size: 0.88rem; }
+
+  .hamburger{
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px; height: 40px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 1100;
+  }
+  .hamburger span{
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: all 0.35s var(--ease);
+  }
+  .hamburger.active span:nth-child(1){ transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.active span:nth-child(2){ opacity: 0; }
+  .hamburger.active span:nth-child(3){ transform: rotate(-45deg) translate(5px, -5px); }
+
+  .mobile-menu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0s linear 0.4s;
+  }
+  .mobile-menu.open{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0s linear 0s;
+  }
+  .mobile-menu a{
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px){
+    .nav{ display: none; }
+    .header .btn.desktop-only{ display: none; }
+    .hamburger{ display: flex; }
+  }
+
+  /* ============================================================
+     HERO
+  ============================================================ */
+  .hero{
+    padding: 168px 0 110px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern{
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: 0.5;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(178,127,62,0.10), transparent 45%),
+      radial-gradient(circle at 88% 8%, rgba(47,93,75,0.10), transparent 40%),
+      radial-gradient(circle at 92% 85%, rgba(178,127,62,0.08), transparent 40%);
+  }
+
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero h1{
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p{
+    font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+    color: var(--text-muted);
+    margin-bottom: 34px;
+    max-width: 490px;
+  }
+
+  .hero-buttons{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .hero-trust{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .hero-trust li{
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-trust svg{ width: 15px; height: 15px; color: var(--gold); flex-shrink: 0; }
+
+  /* иллюстрация: геометрическая арка + звезда, вместо эмодзи-круга */
+  .hero-visual{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+  }
+  .hero-arch{
+    width: min(100%, 380px);
+    color: var(--emerald);
+  }
+  .hero-arch .ring{
+    animation: rotate-slow 46s linear infinite;
+    transform-origin: 200px 220px;
+  }
+  @keyframes rotate-slow{
+    to{ transform: rotate(360deg); }
+  }
+
+  .hero-chip{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 18px 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+    animation: float-chip 7s ease-in-out infinite;
+  }
+  .hero-chip svg{ width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
+  .hero-chip.c1{ top: 6%; left: -2%; animation-delay: 0s; }
+  .hero-chip.c2{ bottom: 14%; right: -4%; animation-delay: 1.4s; }
+  .hero-chip.c3{ bottom: -2%; left: 12%; animation-delay: 2.8s; }
+
+  @keyframes float-chip{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(-10px); }
+  }
+
+  @media (max-width: 980px){
+    .hero{ padding: 140px 0 70px; }
+    .hero-grid{ grid-template-columns: 1fr; text-align: center; gap: 56px; }
+    .hero p{ margin-left: auto; margin-right: auto; }
+    .hero-buttons{ justify-content: center; }
+    .hero-trust{ justify-content: center; }
+    .hero-visual{ order: -1; min-height: 320px; }
+    .hero-chip{ font-size: 0.78rem; padding: 8px 14px 8px 12px; }
+    .hero-chip.c1{ left: 2%; }
+    .hero-chip.c2{ right: 0; }
+  }
+
+  /* ============================================================
+     ПРОБЛЕМА → РЕШЕНИЕ
+  ============================================================ */
+  .problems{ padding: 110px 0; }
+
+  .problems-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .problem-card{
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s var(--ease);
+  }
+  .problem-card:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--gold-pale);
+  }
+
+  .problem-icon{
+    width: 40px; height: 40px;
+    color: var(--gold);
+  }
+
+  .problem-part.issue{
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.5;
+    color: var(--brick);
+    position: relative;
+    padding-left: 18px;
+    border-left: 2px solid rgba(140,68,54,0.3);
+  }
+
+  .problem-connector{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .problem-connector svg{ width: 14px; height: 14px; }
+  .problem-connector::after{
+    content: "";
+    flex: 1; height: 1px;
+    background: var(--line);
+  }
+
+  .problem-part.solution{
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    display: flex;
+    gap: 10px;
+  }
+  .problem-part.solution svg{
+    width: 20px; height: 20px;
+    color: var(--emerald);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 860px){
+    .problems-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     ДЛЯ КОГО
+  ============================================================ */
+  .audience{ padding: 90px 0; }
+
+  .audience-inner{
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .audience-text{
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  .audience-warning{
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 20px 26px;
+    background: var(--cream-2);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+  }
+  .audience-warning svg{
+    width: 20px; height: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ============================================================
+     ПРОГРАММА — сетка нумерованных модулей (реальная последовательность)
+  ============================================================ */
+  .program{ padding: 110px 0; background: var(--cream-2); }
+
+  .program-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .module-card{
+    background: var(--paper);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    padding: 24px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+  .module-card:hover{
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--gold-pale);
+  }
+
+  .module-num{
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold);
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .module-name{
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 980px){
+    .program-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px){
+    .program-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     ПРЕПОДАВАТЕЛЬ
+  ============================================================ */
+  .teacher{ padding: 110px 0; }
+
+  .teacher-card{
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+    padding: 52px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .teacher-card::before{
+    content: "";
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(178,127,62,0.14), transparent 70%);
+  }
+
+  .teacher-top{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+
+  .teacher-avatar{
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(150deg, var(--emerald), var(--ink));
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 10px 26px rgba(20,39,32,0.25);
+  }
+
+  .teacher-name{
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .teacher-role{
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .teacher-desc{
+    font-size: 1.03rem;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    line-height: 1.75;
+  }
+
+  .teacher-points{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .teacher-points li{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.98rem;
+    color: var(--text-dark);
+  }
+  .teacher-points svg{
+    width: 20px; height: 20px;
+    color: var(--emerald);
+    flex-shrink: 0;
+  }
+
+  .teacher-quote{
+    background: var(--cream-2);
+    border-radius: var(--radius-md);
+    padding: 26px 30px;
+    position: relative;
+  }
+  .teacher-quote svg{
+    width: 26px; height: 26px;
+    color: var(--gold-pale);
+    margin-bottom: 10px;
+  }
+  .teacher-quote p{
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 620px){
+    .teacher-card{ padding: 36px 26px; }
+    .teacher-top{ flex-direction: column; text-align: center; }
+  }
+
+  /* ============================================================
+     ФОРМАТ
+  ============================================================ */
+  .format{ padding: 110px 0; background: var(--cream-2); }
+
+  .format-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .format-card{
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    padding: 34px 26px;
+    text-align: center;
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  }
+  .format-card:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+  }
+  .format-icon{
+    width: 46px; height: 46px;
+    color: var(--gold);
+    margin: 0 auto 18px;
+  }
+  .format-card h3{
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .format-card p{ font-size: 0.92rem; color: var(--text-muted); }
+
+  .format-note{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(120deg, var(--ink), var(--emerald));
+    color: var(--cream);
+    padding: 22px 30px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.02rem;
+    box-shadow: var(--shadow-md);
+  }
+  .format-note svg{ width: 22px; height: 22px; color: var(--gold-light); flex-shrink: 0; }
+
+  @media (max-width: 860px){
+    .format-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     ЦЕНА
+  ============================================================ */
+  .pricing{ padding: 110px 0; }
+
+  .pricing-box{
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    padding: 48px 44px;
+    text-align: center;
+    position: relative;
+  }
+  .pricing-box::before{
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--radius-lg);
+    padding: 1px;
+    background: linear-gradient(135deg, var(--gold-light), transparent 40%, transparent 60%, var(--gold-light));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .price-row{
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .old-price{
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+  .new-price{
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .discount-badge{
+    background: var(--brick);
+    color: var(--cream);
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    align-self: center;
+  }
+  .price-note{
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+  }
+
+  .timer-label{
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .timer{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .timer-block{
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 12px 6px;
+    min-width: 64px;
+    text-align: center;
+  }
+  .timer-block .num{
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-block .label{
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+
+  .spots{ margin-bottom: 30px; }
+  .spots-text{
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .spots-text strong{ color: var(--brick); }
+  .progress-bar{
+    width: 100%;
+    height: 8px;
+    background: var(--cream-2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill{
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--brick));
+    border-radius: 10px;
+    width: 0;
+    transition: width 1.4s var(--ease);
+  }
+
+  .pricing-box .btn{ width: 100%; font-size: 1.05rem; padding: 18px; }
+
+  @media (max-width: 480px){
+    .pricing-box{ padding: 34px 22px; }
+    .timer-block{ min-width: 52px; padding: 10px 4px; }
+    .timer-block .num{ font-size: 1.3rem; }
+  }
+
+  /* ============================================================
+     FAQ
+  ============================================================ */
+  .faq{ padding: 110px 0; background: var(--cream-2); }
+
+  .faq-list{
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .faq-item{
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-item:first-child{ border-top: 1px solid var(--line); }
+
+  .faq-question{
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 24px 4px;
+    font-family: var(--sans);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.3s var(--ease-soft);
+  }
+  .faq-question:hover{ color: var(--gold); }
+
+  .faq-toggle{
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .faq-toggle svg{ width: 13px; height: 13px; color: var(--gold); transition: transform 0.4s var(--ease); }
+  .faq-item.active .faq-toggle{ background: var(--gold); }
+  .faq-item.active .faq-toggle svg{ color: var(--cream); transform: rotate(45deg); }
+
+  .faq-answer{
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s var(--ease);
+  }
+  .faq-answer-inner{
+    padding: 0 4px 24px;
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 600px;
+  }
+
+  /* ============================================================
+     FOOTER
+  ============================================================ */
+  .footer{
+    padding: 70px 0 34px;
+    background: var(--ink-2);
+    color: rgba(250,246,236,0.7);
+    text-align: center;
+  }
+  .footer-mark{
+    width: 40px; height: 40px;
+    color: var(--gold-light);
+    margin: 0 auto 22px;
+  }
+  .footer p{ font-size: 0.98rem; margin-bottom: 22px; }
+  .footer a.tg-link{
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease-soft);
+  }
+  .footer a.tg-link:hover{ border-color: var(--gold-light); }
+  .footer .btn{ margin-bottom: 26px; }
+  .footer .copy{
+    font-size: 0.8rem;
+    opacity: 0.55;
+    padding-top: 22px;
+    border-top: 1px solid rgba(250,246,236,0.1);
+  }
+
+  /* ============================================================
+     ПОПАП — «Бесплатная консультация»
+     Использует только существующие токены сайта (--ink, --gold, --paper и т.д.)
+  ============================================================ */
+  .popup-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+
+    background: rgba(14,29,23,0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s var(--ease), visibility 0s linear 0.45s;
+  }
+  .popup-overlay.open{
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.45s var(--ease), visibility 0s linear 0s;
+  }
+  .popup-overlay.closing{
+    opacity: 0;
+    visibility: visible;
+    transition: opacity 0.4s var(--ease-soft), visibility 0s linear 0.4s;
+  }
+
+  .popup{
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    padding: 44px 38px 38px;
+
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.92) translateY(14px);
+    transition: transform 0.55s cubic-bezier(0.22, 1.4, 0.36, 1),
+                filter 0.4s var(--ease),
+                opacity 0.4s var(--ease);
+  }
+  .popup-overlay.open .popup{
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1) translateY(0);
+  }
+  .popup-overlay.closing .popup{
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.94) translateY(18px);
+    transition: transform 0.4s var(--ease-soft),
+                filter 0.35s var(--ease-soft),
+                opacity 0.35s var(--ease-soft);
+  }
+
+  /* деликатное "дыхание", если пользователь бездействует 4 сек */
+  @keyframes popup-breathe{
+    0%, 100%{ transform: scale(1) rotate(0deg); }
+    50%{ transform: scale(1.012) rotate(0.35deg); }
+  }
+  .popup.idle{ animation: popup-breathe 3.4s ease-in-out infinite; }
+
+  .popup-close{
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.3s var(--ease-soft), color 0.3s var(--ease-soft), transform 0.3s var(--ease-soft);
+  }
+  .popup-close svg{ width: 15px; height: 15px; }
+  .popup-close:hover{
+    background: var(--gold-pale);
+    transform: rotate(90deg);
+  }
+
+  .popup-title{
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    padding-right: 26px;
+  }
+
+  .popup-subtitle{
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+    line-height: 1.55;
+  }
+
+  .popup-field{ margin-bottom: 18px; }
+
+  .popup-input{
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: border-color 0.3s var(--ease-soft), box-shadow 0.3s var(--ease-soft), background 0.3s var(--ease-soft);
+  }
+  .popup-input::placeholder{ color: var(--text-muted); opacity: 0.65; }
+  .popup-input:focus{
+    outline: none;
+    border-color: var(--gold);
+    background: var(--paper);
+    box-shadow: 0 0 0 4px rgba(178,127,62,0.15);
+  }
+  .popup-input.invalid{
+    border-color: var(--brick);
+    animation: popup-shake 0.4s ease;
+  }
+  @keyframes popup-shake{
+    0%, 100%{ transform: translateX(0); }
+    25%{ transform: translateX(-5px); }
+    75%{ transform: translateX(5px); }
+  }
+
+  .popup-submit{ width: 100%; }
+
+  .popup-success{
+    text-align: center;
+    padding: 12px 0 4px;
+  }
+  .popup-success-icon{
+    width: 52px; height: 52px;
+    color: var(--emerald);
+    margin: 0 auto 16px;
+    animation: popup-success-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .popup-success-title{
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .popup-success-text{
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+  @keyframes popup-success-pop{
+    from{ transform: scale(0.5); opacity: 0; }
+    to{ transform: scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 480px){
+    .popup{ padding: 34px 24px 28px; border-radius: var(--radius-md); }
+    .popup-title{ font-size: 1.28rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .popup.idle{ animation: none; }
+    .popup-input.invalid{ animation: none; }
+    .popup-success-icon{ animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#hero" class="skip-link">Перейти к содержанию</a>
+
+<!-- ===== SVG-ИКОНЫ (переиспользуемые) ===== -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-mark" viewBox="0 0 40 40" fill="none"><path d="M20 4C13 10 9 17 9 24c0 6.6 5 12 11 12s11-5.4 11-12c0-7-4-14-11-20Z" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="24" r="3.2" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-arrow-down" viewBox="0 0 24 24" fill="none"><path d="M12 4v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.8 5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="icon-info" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 6.8H21l-5.8 4.2 2.2 6.8L12 15.6 6.6 19.8l2.2-6.8L3 8.8h6.8L12 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-quote" viewBox="0 0 32 24" fill="none"><path d="M0 24V13.6C0 5.6 4.8 1 12 0v4.8C7.6 6 6 8.4 6 12h6v12H0Zm18 0V13.6C18 5.6 22.8 1 30 0v4.8c-4.4 1.2-6 3.6-6 7.2h6v12H18Z" fill="currentColor"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-laptop" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="10.5" rx="1.4" stroke="currentColor" stroke-width="1.6"/><path d="M2 19.5h20M9 15.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-camera" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M17 10.5l4-2.3v8.6l-4-2.3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-hands" viewBox="0 0 24 24" fill="none"><path d="M4 12c1.5-4 3.8-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 12v3.5M20 12v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-book" viewBox="0 0 24 24" fill="none"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5c-.8 0-1.5-.7-1.5-1.5v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H12v16h6.5c.8 0 1.5-.7 1.5-1.5v-13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-plate" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="icon-send" viewBox="0 0 24 24" fill="none"><path d="M21 3 3 10.6l6.4 2.3L11.6 21 15 13.8 21 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 3 9.4 12.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.5l3 3 6-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#hero" class="logo">
+      <svg class="logo-mark" aria-hidden="true"><use href="#icon-mark"/></svg>
+      <span class="logo-text">Адаб<small>Онлайн-курс</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">О курсе</a>
+      <a href="#program">Программа</a>
+      <a href="#teacher">Преподаватель</a>
+      <a href="#pricing">Цена</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://t.me/hanif_teacher-" target="_blank" rel="noopener" class="btn btn-primary desktop-only">Записаться</a>
+    <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Мобильное меню -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">О курсе</a>
+  <a href="#program" class="mobile-link">Программа</a>
+  <a href="#teacher" class="mobile-link">Преподаватель</a>
+  <a href="#pricing" class="mobile-link">Цена</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="https://t.me/hanif_teacher-" target="_blank" rel="noopener" class="btn btn-primary mobile-link">Записаться</a>
+</div>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-pattern" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Для мальчиков 7–12 лет</span>
+        <h1>Научите сына вести себя красиво — <em>по&nbsp;Сунне</em></h1>
+        <p>Живые онлайн-уроки адаба. Чтобы вы гордились им дома, на улице и в мечети — и видели результат уже после первых занятий.</p>
+        <div class="hero-buttons">
+          <a href="https://t.me/hanif_teacher-" target="_blank" rel="noopener" class="btn btn-primary btn-pulse">
+            Записаться со скидкой 10%
+            <svg aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+          </a>
+          <a href="#program" class="btn btn-ghost">
+            Программа курса
+            <svg aria-hidden="true"><use href="#icon-arrow-down"/></svg>
+          </a>
+        </div>
+        <ul class="hero-trust">
+          <li><svg aria-hidden="true"><use href="#icon-check"/></svg>13 модулей</li>
+          <li><svg aria-hidden="true"><use href="#icon-check"/></svg>Живые уроки в Zoom</li>
+          <li><svg aria-hidden="true"><use href="#icon-check"/></svg>Записи остаются навсегда</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal" id="heroVisual">
+        <svg class="hero-arch" viewBox="0 0 400 440" aria-hidden="true">
+          <g class="ring">
+            <circle cx="200" cy="220" r="188" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 10" fill="none"/>
+          </g>
+          <path d="M120 360V220c0-44 36-80 80-80s80 36 80 80v140" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M150 360V225c0-28 22-50 50-50s50 22 50 50v135" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5" fill="none"/>
+          <circle cx="200" cy="150" r="5" fill="#B27F3E"/>
+          <path d="M96 360h208" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="hero-chip c1"><svg aria-hidden="true"><use href="#icon-book"/></svg>Адаб с Куръаном</div>
+        <div class="hero-chip c2"><svg aria-hidden="true"><use href="#icon-hands"/></svg>Адаб намаза и мечети</div>
+        <div class="hero-chip c3"><svg aria-hidden="true"><use href="#icon-plate"/></svg>Адаб за столом</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#icon-star"/></svg></div>
+
+  <!-- ===== ПРОБЛЕМА → РЕШЕНИЕ ===== -->
+  <section class="problems" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Знакомая ситуация?</span>
+        <h2 class="section-title">Что чаще всего беспокоит родителей</h2>
+      </div>
+      <div class="problems-grid">
+        <div class="problem-card reveal" style="--i:0">
+          <svg class="problem-icon" aria-hidden="true"><use href="#icon-chat"/></svg>
+          <p class="problem-part issue">«Сын грубит старшим, а я не знаю, что делать»</p>
+          <div class="problem-connector"><svg aria-hidden="true"><use href="#icon-arrow-down"/></svg>решение</div>
+          <p class="problem-part solution"><svg aria-hidden="true"><use href="#icon-check"/></svg>Он выучит адаб общения с родителями и взрослыми</p>
+        </div>
+        <div class="problem-card reveal" style="--i:1">
+          <svg class="problem-icon" aria-hidden="true"><use href="#icon-mark"/></svg>
+          <p class="problem-part issue">«В мечети балуется, не знает правил»</p>
+          <div class="problem-connector"><svg aria-hidden="true"><use href="#icon-arrow-down"/></svg>решение</div>
+          <p class="problem-part solution"><svg aria-hidden="true"><use href="#icon-check"/></svg>Освоит адаб посещения мечети и пятничной молитвы</p>
+        </div>
+        <div class="problem-card reveal" style="--i:2">
+          <svg class="problem-icon" aria-hidden="true"><use href="#icon-plate"/></svg>
+          <p class="problem-part issue">«За столом сидит в телефоне, ест левой рукой»</p>
+          <div class="problem-connector"><svg aria-hidden="true"><use href="#icon-arrow-down"/></svg>решение</div>
+          <p class="problem-part solution"><svg aria-hidden="true"><use href="#icon-check"/></svg>Будет знать адаб еды, питья и поведения в гостях</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ДЛЯ КОГО ===== -->
+  <section class="audience">
+    <div class="container audience-inner reveal">
+      <span class="eyebrow" style="justify-content:center">Для кого курс</span>
+      <h2 class="section-title">Мальчики 7–12 лет</h2>
+      <p class="audience-text">Даже если сын неусидчивый и никогда не интересовался правилами — уроки построены живо, с примерами и без скуки</p>
+      <div class="audience-warning">
+        <svg aria-hidden="true"><use href="#icon-info"/></svg>
+        <span><strong>Кому не подойдёт:</strong> тем, кто не готов стараться на пути получения знаний</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПРОГРАММА ===== -->
+  <section class="program" id="program">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="justify-content:center">Учебный план</span>
+        <h2 class="section-title">Чему научится ваш сын</h2>
+        <p class="section-subtitle">13 модулей, которые охватывают все стороны жизни мусульманского мальчика</p>
+      </div>
+      <div class="program-grid">
+        <div class="module-card reveal" style="--i:0"><span class="module-num">01</span><span class="module-name">Адаб приветствия</span></div>
+        <div class="module-card reveal" style="--i:1"><span class="module-num">02</span><span class="module-name">Адаб испрашивания разрешения войти</span></div>
+        <div class="module-card reveal" style="--i:2"><span class="module-num">03</span><span class="module-name">Адаб пятницы</span></div>
+        <div class="module-card reveal" style="--i:3"><span class="module-num">04</span><span class="module-name">Адаб посещения мечети</span></div>
+        <div class="module-card reveal" style="--i:4"><span class="module-num">05</span><span class="module-name">Адаб с родителями и взрослыми</span></div>
+        <div class="module-card reveal" style="--i:5"><span class="module-num">06</span><span class="module-name">Адабы со Священным Куръаном</span></div>
+        <div class="module-card reveal" style="--i:6"><span class="module-num">07</span><span class="module-name">Адабы принятия еды и питья</span></div>
+        <div class="module-card reveal" style="--i:7"><span class="module-num">08</span><span class="module-name">Адабы одежды и внешнего вида</span></div>
+        <div class="module-card reveal" style="--i:8"><span class="module-num">09</span><span class="module-name">Адабы в месяц Рамадан</span></div>
+        <div class="module-card reveal" style="--i:9"><span class="module-num">10</span><span class="module-name">Адабы с соседями</span></div>
+        <div class="module-card reveal" style="--i:10"><span class="module-num">11</span><span class="module-name">Адабы с гостями и в гостях</span></div>
+        <div class="module-card reveal" style="--i:11"><span class="module-num">12</span><span class="module-name">Адабы справления нужды</span></div>
+        <div class="module-card reveal" style="--i:12"><span class="module-num">13</span><span class="module-name">Адабы сна</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПРЕПОДАВАТЕЛЬ ===== -->
+  <section class="teacher" id="teacher">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="justify-content:center">Наставник</span>
+        <h2 class="section-title">Кто ведёт уроки</h2>
+      </div>
+      <div class="teacher-card reveal">
+        <div class="teacher-top">
+          <div class="teacher-avatar">УХ</div>
+          <div>
+            <div class="teacher-name">Устаз Ханиф</div>
+            <div class="teacher-role">Студент 3 курса Исламского медресе</div>
+          </div>
+        </div>
+        <p class="teacher-desc">Молодой, энергичный, знает подход к мальчикам. Объясняет без скуки, сам следует Сунне и говорит с детьми на одном языке.</p>
+        <ul class="teacher-points">
+          <li><svg aria-hidden="true"><use href="#icon-check"/></svg>3 года изучения исламских наук</li>
+          <li><svg aria-hidden="true"><use href="#icon-check"/></svg>Опыт работы с детьми 7–12 лет</li>
+          <li><svg aria-hidden="true"><use href="#icon-check"/></svg>Живое общение, никаких скучных лекций</li>
+        </ul>
+        <blockquote class="teacher-quote">
+          <svg aria-hidden="true"><use href="#icon-quote"/></svg>
+          <p>Родители доверяют мне, потому что я отношусь к каждому ученику как к младшему брату</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ФОРМАТ ===== -->
+  <section class="format" id="format">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="justify-content:center">Формат обучения</span>
+        <h2 class="section-title">Как проходят уроки</h2>
+      </div>
+      <div class="format-grid">
+        <div class="format-card reveal" style="--i:0">
+          <svg class="format-icon" aria-hidden="true"><use href="#icon-laptop"/></svg>
+          <h3>Живые занятия в Zoom</h3>
+          <p>Преподаватель видит каждого ученика и общается лично</p>
+        </div>
+        <div class="format-card reveal" style="--i:1">
+          <svg class="format-icon" aria-hidden="true"><use href="#icon-chat"/></svg>
+          <h3>Интерактив</h3>
+          <p>Вопросы, ответы, разбор реальных ситуаций из жизни</p>
+        </div>
+        <div class="format-card reveal" style="--i:2">
+          <svg class="format-icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+          <h3>Удобное расписание</h3>
+          <p>Вечерние группы — не мешает школе и другим занятиям</p>
+        </div>
+      </div>
+      <div class="format-note reveal">
+        <svg aria-hidden="true"><use href="#icon-camera"/></svg>
+        Доступ к записям уроков остаётся у вас навсегда
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ЦЕНА ===== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="justify-content:center">Запись открыта</span>
+        <h2 class="section-title">Стоимость и запись</h2>
+      </div>
+      <div class="pricing-box reveal">
+        <div class="price-row">
+          <span class="old-price">5 500 ₽</span>
+          <span class="new-price">4 950 ₽</span>
+          <span class="discount-badge">−10%</span>
+        </div>
+        <p class="price-note">Полный курс из 13 модулей</p>
+
+        <div class="timer-label">До конца скидки</div>
+        <div class="timer" id="timer">
+          <div class="timer-block"><span class="num" id="timer-days">00</span><span class="label">дней</span></div>
+          <div class="timer-block"><span class="num" id="timer-hours">00</span><span class="label">часов</span></div>
+          <div class="timer-block"><span class="num" id="timer-mins">00</span><span class="label">минут</span></div>
+          <div class="timer-block"><span class="num" id="timer-secs">00</span><span class="label">секунд</span></div>
+        </div>
+
+        <div class="spots">
+          <div class="spots-text">Осталось <strong>7 мест</strong> из 15</div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <a href="https://t.me/hanif_teacher-" target="_blank" rel="noopener" class="btn btn-primary btn-pulse">
+          Записаться и закрепить скидку
+          <svg aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="justify-content:center">Вопросы</span>
+        <h2 class="section-title">Ответы на вопросы</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            Мой сын неусидчивый, ему подойдёт?
+            <span class="faq-toggle"><svg aria-hidden="true"><use href="#icon-plus"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Да! Уроки построены короткими блоками с живым общением, без скуки. Дети вовлечены всё занятие.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            Нужно ли присутствие родителей?
+            <span class="faq-toggle"><svg aria-hidden="true"><use href="#icon-plus"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">По желанию. Мальчики могут заниматься сами, но вы можете быть рядом и видеть успехи.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            Что нужно для урока?
+            <span class="faq-toggle"><svg aria-hidden="true"><use href="#icon-plus"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Телефон, планшет или компьютер с Zoom. Никаких учебников покупать не нужно.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            Мы пропустили занятие — что делать?
+            <span class="faq-toggle"><svg aria-hidden="true"><use href="#icon-plus"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Запись урока будет доступна, можно посмотреть в удобное время.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <svg class="footer-mark" aria-hidden="true"><use href="#icon-mark"/></svg>
+    <p>Остались вопросы? Напишите в Telegram: <a href="https://t.me/hanif_teacher-" target="_blank" rel="noopener" class="tg-link">@hanif_teacher-</a></p>
+    <a href="https://t.me/hanif_teacher-" target="_blank" rel="noopener" class="btn btn-primary">
+      Связаться
+      <svg aria-hidden="true"><use href="#icon-send"/></svg>
+    </a>
+    <p class="copy">© 2026 Курс адаба для мальчиков</p>
+  </div>
+</footer>
+
+<!-- ===== ПОПАП: бесплатная консультация ===== -->
+<div class="popup-overlay" id="popupOverlay" aria-hidden="true">
+  <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <button class="popup-close" id="popupClose" type="button" aria-label="Закрыть окно">
+      <svg aria-hidden="true"><use href="#icon-close"/></svg>
+    </button>
+
+    <div id="popupFormWrap">
+      <h3 class="popup-title" id="popupTitle">Получите бесплатную консультацию</h3>
+      <p class="popup-subtitle">Ответим на вопросы и подберём удобное время для первого урока</p>
+
+      <form class="popup-form" id="popupForm" novalidate>
+        <div class="popup-field">
+          <label for="popupPhone" class="visually-hidden">Номер телефона</label>
+          <input
+            type="tel"
+            id="popupPhone"
+            name="phone"
+            class="popup-input"
+            placeholder="+7 (999) 999-99-99"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+          >
+        </div>
+        <button type="submit" class="btn btn-primary popup-submit">
+          Отправить
+          <svg aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="popup-success" id="popupSuccess" hidden>
+      <svg class="popup-success-icon" aria-hidden="true"><use href="#icon-check-circle"/></svg>
+      <p class="popup-success-title">Спасибо!</p>
+      <p class="popup-success-text">Мы скоро свяжемся с вами.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== НАСТРАИВАЕМЫЕ ДАННЫЕ =====
+  const CONFIG = {
+    telegramLink: 'https://t.me/hanif_teacher-',
+    timerDays: 3,
+    totalSpots: 15,
+    remainingSpots: 7
+  };
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== STICKY HEADER =====
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ===== МОБИЛЬНОЕ МЕНЮ =====
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ===== ПЛАВНЫЙ СКРОЛЛ =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        const offset = header.offsetHeight + 14;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    });
+  });
+
+  // ===== ТАЙМЕР ОБРАТНОГО ОТСЧЁТА =====
+  let deadline;
+  const storedDeadline = localStorage.getItem('adab_course_deadline');
+
+  if (storedDeadline && new Date(storedDeadline) > new Date()) {
+    deadline = new Date(storedDeadline);
+  } else {
+    deadline = new Date(Date.now() + CONFIG.timerDays * 24 * 60 * 60 * 1000);
+    localStorage.setItem('adab_course_deadline', deadline.toISOString());
+  }
+
+  function updateTimer() {
+    const now = new Date();
+    let diff = Math.max(0, deadline - now);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('timer-days').textContent = String(days).padStart(2, '0');
+    document.getElementById('timer-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('timer-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('timer-secs').textContent = String(secs).padStart(2, '0');
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // ===== INTERSECTION OBSERVER — АНИМАЦИЯ ПОЯВЛЕНИЯ =====
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // ===== ПРОГРЕСС-БАР МЕСТ =====
+  const progressFill = document.getElementById('progressFill');
+  const spotsPercent = ((CONFIG.totalSpots - CONFIG.remainingSpots) / CONFIG.totalSpots) * 100;
+
+  const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        progressFill.style.width = spotsPercent + '%';
+        progressObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  progressObserver.observe(progressFill.parentElement);
+
+  // ===== FAQ АККОРДЕОН =====
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-answer');
+      const isActive = item.classList.contains('active');
+
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('active');
+        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        i.querySelector('.faq-answer').style.maxHeight = null;
+      });
+
+      if (!isActive) {
+        item.classList.add('active');
+        btn.setAttribute('aria-expanded', 'true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ===== ЛЁГКИЙ ПАРАЛЛАКС ДЛЯ HERO-ИЛЛЮСТРАЦИИ =====
+  if (!prefersReducedMotion && window.matchMedia('(min-width: 981px)').matches) {
+    const heroVisual = document.getElementById('heroVisual');
+    const chips = heroVisual.querySelectorAll('.hero-chip');
+    const arch = heroVisual.querySelector('.hero-arch');
+
+    document.querySelector('.hero').addEventListener('mousemove', (e) => {
+      const rect = heroVisual.getBoundingClientRect();
+      const relX = (e.clientX - rect.left - rect.width / 2) / rect.width;
+      const relY = (e.clientY - rect.top - rect.height / 2) / rect.height;
+
+      arch.style.transform = `translate(${relX * -8}px, ${relY * -8}px)`;
+      chips.forEach((chip, i) => {
+        const depth = (i + 1) * 6;
+        chip.style.transform = `translate(${relX * depth}px, ${relY * depth}px)`;
+      });
+    }, { passive: true });
+  }
+
+  // ============================================================
+  // ПОПАП — «Бесплатная консультация»
+  // Показывается один раз в 24 часа, через 10 секунд после загрузки.
+  // ============================================================
+  (function initLeadPopup() {
+    const POPUP_DELAY = 10000;                    // 10 секунд до показа
+    const POPUP_COOLDOWN = 24 * 60 * 60 * 1000;    // не чаще раза в 24 часа
+    const IDLE_DELAY = 4000;                       // "дыхание" после 4 сек бездействия
+    const CLOSE_ANIM_MS = 450;                     // должно совпадать с CSS-transition закрытия
+    const STORAGE_KEY = 'adab_popup_last_shown';
+
+    // ---- Telegram: вставьте свои значения из BotFather и getUpdates ----
+    const TELEGRAM_BOT_TOKEN = '8926023792:AAGkCHZW7jF3RmLeFNJ7qYtUj_9Ta8aCjeE';
+    const TELEGRAM_CHAT_ID = '8169390989';        // например: 123456789
+
+    const overlay = document.getElementById('popupOverlay');
+    const popup = document.getElementById('popup');
+    const closeBtn = document.getElementById('popupClose');
+    const form = document.getElementById('popupForm');
+    const formWrap = document.getElementById('popupFormWrap');
+    const phoneInput = document.getElementById('popupPhone');
+    const successBlock = document.getElementById('popupSuccess');
+
+    if (!overlay || !popup || !form || !phoneInput) return; // на случай, если разметку убрали
+
+    let idleTimer = null;
+    let closeTimer = null;
+
+    function shouldShowPopup() {
+      const last = localStorage.getItem(STORAGE_KEY);
+      if (!last) return true;
+      return Date.now() - Number(last) > POPUP_COOLDOWN;
+    }
+
+    function clearIdleTimer() {
+      window.clearTimeout(idleTimer);
+      idleTimer = null;
+      popup.classList.remove('idle');
+    }
+
+    function startIdleTimer() {
+      clearIdleTimer();
+      if (prefersReducedMotion) return;
+      idleTimer = window.setTimeout(() => popup.classList.add('idle'), IDLE_DELAY);
+    }
+
+    function openPopup() {
+      // сброс состояния на случай повторного открытия в рамках одной сессии
+      form.hidden = false;
+      formWrap.hidden = false;
+      successBlock.hidden = true;
+      phoneInput.value = '';
+      phoneInput.classList.remove('invalid');
+
+      overlay.classList.remove('closing');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      localStorage.setItem(STORAGE_KEY, String(Date.now()));
+      startIdleTimer();
+
+      window.setTimeout(() => phoneInput.focus({ preventScroll: true }), 400);
+    }
+
+    function closePopup() {
+      if (!overlay.classList.contains('open')) return;
+
+      clearIdleTimer();
+      overlay.classList.remove('open');
+      overlay.classList.add('closing');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        overlay.classList.remove('closing');
+      }, CLOSE_ANIM_MS);
+    }
+
+    // ---- маска телефона: чистый JS, без библиотек ----
+    function formatPhone(rawValue) {
+      let digits = rawValue.replace(/\D/g, '');
+      if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+      if (!digits.startsWith('7')) digits = '7' + digits;
+      digits = digits.slice(0, 11);
+
+      const rest = digits.slice(1);
+      let result = '+7';
+      if (rest.length > 0) result += ' (' + rest.slice(0, 3);
+      if (rest.length >= 3) result += ')';
+      if (rest.length > 3) result += ' ' + rest.slice(3, 6);
+      if (rest.length > 6) result += '-' + rest.slice(6, 8);
+      if (rest.length > 8) result += '-' + rest.slice(8, 10);
+      return result;
+    }
+
+    phoneInput.addEventListener('focus', () => {
+      if (!phoneInput.value) phoneInput.value = '+7 (';
+    });
+
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = formatPhone(phoneInput.value);
+      phoneInput.classList.remove('invalid');
+    });
+
+    // ---- показ через 10 секунд, не чаще раза в сутки ----
+    window.setTimeout(() => {
+      if (shouldShowPopup()) openPopup();
+    }, POPUP_DELAY);
+
+    // ---- закрытие: крестик / клик вне окна / Esc ----
+    closeBtn.addEventListener('click', closePopup);
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closePopup();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closePopup();
+    });
+
+    // любое взаимодействие внутри попапа останавливает idle-анимацию
+    ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach((evt) => {
+      overlay.addEventListener(evt, clearIdleTimer, { passive: true });
+    });
+
+    // ---- отправка заявки напрямую в Telegram (без сервера) ----
+    function sendToTelegram(phone) {
+      const text =
+        '📩 Новая заявка с сайта «Адаб»%0A' +
+        'Телефон: ' + encodeURIComponent(phone) + '%0A' +
+        'Время: ' + encodeURIComponent(new Date().toLocaleString('ru-RU'));
+
+      const url =
+        'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN +
+        '/sendMessage?chat_id=' + TELEGRAM_CHAT_ID +
+        '&text=' + text;
+
+      // fetch, не блокирующий интерфейс; ошибки только логируем в консоль
+      fetch(url).catch((err) => {
+        console.error('Не удалось отправить заявку в Telegram:', err);
+      });
+    }
+
+    // ---- отправка формы ----
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const digits = phoneInput.value.replace(/\D/g, '');
+
+      if (digits.length < 11) {
+        phoneInput.classList.add('invalid');
+        phoneInput.focus();
+        return;
+      }
+
+      sendToTelegram(phoneInput.value);
+
+      formWrap.hidden = true;
+      successBlock.hidden = false;
+
+      window.setTimeout(closePopup, 2000);
+    });
+  })();
+</script>
+</body>
+</html>
